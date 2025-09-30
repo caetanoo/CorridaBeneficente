@@ -1,0 +1,109 @@
+﻿<Window x:Class="CorridaBeneficente.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Sistema de Inscrições - Corrida Beneficente" 
+        Height="600" 
+        Width="800"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Título -->
+        <TextBlock Grid.Row="0" 
+                   Text="🏃 Corrida Beneficente - ONG Proteção Animal" 
+                   FontSize="22" 
+                   FontWeight="Bold" 
+                   HorizontalAlignment="Center" 
+                   Margin="0,0,0,20"
+                   Foreground="#2C3E50"/>
+
+        <!-- Formulário de Cadastro -->
+        <GroupBox Grid.Row="1" Header="Cadastro de Participante" Padding="10" Margin="0,0,0,20">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Campo Nome -->
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Nome:" VerticalAlignment="Center" Margin="0,5"/>
+                <TextBox Grid.Row="0" Grid.Column="1" x:Name="txtNome" Margin="0,5" Padding="5"/>
+
+                <!-- Campo CPF -->
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="CPF:" VerticalAlignment="Center" Margin="0,5"/>
+                <TextBox Grid.Row="1" Grid.Column="1" x:Name="txtCPF" Margin="0,5" Padding="5"/>
+
+                <!-- Campo Email -->
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Email:" VerticalAlignment="Center" Margin="0,5"/>
+                <TextBox Grid.Row="2" Grid.Column="1" x:Name="txtEmail" Margin="0,5" Padding="5"/>
+
+                <!-- Campo Telefone -->
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="Telefone:" VerticalAlignment="Center" Margin="0,5"/>
+                <TextBox Grid.Row="3" Grid.Column="1" x:Name="txtTelefone" Margin="0,5" Padding="5"/>
+
+                <!-- Botão Cadastrar -->
+                <Button Grid.Row="4" Grid.Column="1" 
+                        x:Name="btnCadastrar" 
+                        Content="✓ Cadastrar Participante" 
+                        Click="btnCadastrar_Click"
+                        Background="#27AE60" 
+                        Foreground="White" 
+                        Padding="10" 
+                        Margin="0,10,0,0"
+                        FontWeight="Bold"
+                        Cursor="Hand"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- Lista de Participantes -->
+        <GroupBox Grid.Row="2" Header="Participantes Inscritos" Padding="10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- ListBox para exibir participantes -->
+                <ListBox Grid.Row="0" 
+                         x:Name="lstParticipantes" 
+                         Margin="0,0,0,10"
+                         FontFamily="Consolas"
+                         FontSize="12"/>
+
+                <!-- Botão Remover -->
+                <Button Grid.Row="1" 
+                        x:Name="btnRemover" 
+                        Content="✗ Remover Participante Selecionado" 
+                        Click="btnRemover_Click"
+                        Background="#E74C3C" 
+                        Foreground="White" 
+                        Padding="10"
+                        FontWeight="Bold"
+                        Cursor="Hand"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- Estatísticas -->
+        <TextBlock Grid.Row="3" 
+                   x:Name="txtEstatisticas" 
+                   Text="Total de Participantes: 0 | Total Arrecadado: R$ 0,00" 
+                   FontSize="16" 
+                   FontWeight="Bold" 
+                   HorizontalAlignment="Center" 
+                   Margin="0,20,0,0"
+                   Foreground="#34495E"/>
+    </Grid>
+</Window>
